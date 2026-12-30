@@ -1,3 +1,5 @@
+import java.util.Stack;
+
 import solution.ReverseWords;
 
 public class App {
@@ -7,6 +9,7 @@ public class App {
 
     }
 
+    // https://leetcode.com/problems/longest-common-prefix/
     public String longestCommonPrefix(String[] strs) {
         // ["flower","flow","flight"] - fl
         // find common prefix
@@ -29,6 +32,41 @@ public class App {
         }
 
         return first;
+    }
+
+    // https://leetcode.com/problems/valid-parentheses/
+    public boolean isValidParenthese(String s) {
+        char[] arr = s.toCharArray();
+        Stack<Character> stack = new Stack<>();
+
+        for (int i = 0; i < arr.length; i++) {
+            char c = arr[i];
+            // if char is open, we push into stack
+            // char belong to "([{"
+            System.out.println(c);
+            if ("([{".contains(Character.toString(c))) {
+                stack.push(c);
+            } else {
+                if (stack.isEmpty())
+                    return false;
+                char same = stack.pop();
+
+                if (c == ')' && same != '(') {
+                    return false;
+                }
+
+                if (c == '}' && same != '{') {
+                    return false;
+                }
+
+                if (c == ']' && same != '[') {
+                    return false;
+                }
+            }
+            System.out.println(stack.toString());
+        }
+
+        return stack.isEmpty();
     }
 
 }
